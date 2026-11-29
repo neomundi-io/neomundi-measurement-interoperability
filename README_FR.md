@@ -8,7 +8,9 @@
 
 Les systèmes consommateurs indépendants vérifient les enregistrements signés et conservent l'autorité sur leurs propres décisions opérationnelles.
 
-**Une primitive de mesure. Plusieurs applications. Plusieurs infrastructures.**
+**Une couche de mesure.**  
+**De multiples cas d’usage.**  
+**De multiples infrastructures.**
 
 **[Voir la démonstration](https://interop.neomundi.org/)** · **[Premier contrat](#obtenir-et-vérifier-votre-premier-contrat)** · **[Créer un compte](https://controltower.neomundi.io/welcome)**
 
@@ -19,8 +21,6 @@ Les systèmes consommateurs indépendants vérifient les enregistrements signés
 </div>
 
 ## Transporter des mesures runtime d’IA vérifiables entre des systèmes indépendants
-
-**Une primitive de mesure. Plusieurs applications. Plusieurs infrastructures.**
 
 **Vos systèmes. Vos décisions. Des preuves vérifiables.**
 
@@ -885,7 +885,7 @@ Le format peut continuer à évoluer. Toute modification destinée à une consom
 
 **Couche fondamentale de mesure runtime pour les systèmes d’IA.**
 
-Une primitive de mesure. Plusieurs applications. Plusieurs infrastructures.
+Une couche de mesure. De multiples cas d’usage. De multiples infrastructures.
 
 **NeoMundi fournit le signal. Vous conservez le contrôle.**
 

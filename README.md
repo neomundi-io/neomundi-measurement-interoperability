@@ -8,7 +8,9 @@
 
 Independent consuming systems verify signed records and retain authority over their own operational decisions.
 
-**One measurement primitive. Multiple applications. Multiple infrastructures.**
+**One measurement layer.**  
+**Multiple use cases.**  
+**Multiple infrastructures.**
 
 **[Live interoperability demo](https://interop.neomundi.org/)** · **[First contract](#obtain-and-verify-your-first-contract)** · **[Create an account](https://controltower.neomundi.io/welcome)**
 
@@ -19,8 +21,6 @@ Independent consuming systems verify signed records and retain authority over th
 </div>
 
 ## Transport verifiable AI runtime measurements across independent systems
-
-**One measurement primitive. Multiple applications. Multiple infrastructures.**
 
 **Your systems. Your decisions. Verifiable evidence.**
 
@@ -1165,7 +1165,7 @@ Historical signed artifacts must remain immutable.
 
 **Fundamental runtime measurement layer for AI systems.**
 
-One measurement primitive. Multiple applications. Multiple infrastructures.
+One measurement layer. Multiple use cases. Multiple infrastructures.
 
 **NeoMundi provides the signal. You retain control.**
 
