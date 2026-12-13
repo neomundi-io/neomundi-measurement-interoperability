@@ -71,7 +71,8 @@ Le même contrat peut être consommé par des **plateformes d’observabilité, 
 | Version | Rôle |
 |---|---|
 | **RGC v0.1** | Contrat pilote historique signé, conservé sans modification pour la reproductibilité et la compatibilité |
-| **RGC v0.2** | Sémantique versionnée corrigée pour la mesure partielle, la couverture, le statut de chaque signal et l’interprétation limitée au domaine mesuré |
+| **RGC v0.2** | Sémantique versionnée corrigée pour la mesure partielle, la couverture, le statut de chaque signal et l’interprétation limitée au domaine mesuré — **publiée ici, jamais produite par l’API** ([Références de schéma](./SCHEMA_REFERENCES.md)) |
+| **RGC v0.3** | Émise par l’API à partir du déploiement de la PR Backend #115. Même contrat que la v0.1 de l’API, à ceci près qu’un modèle non déclaré s’écrit `"undeclared"` au lieu de `"local"` (`API-MODEL-IDENTITE-01`). La 0.2.0 est sautée volontairement |
 
 Les artefacts historiques signés restent immuables. Les consommateurs automatisés doivent toujours utiliser la sémantique de la version de schéma déclarée par le contrat.
 
@@ -222,8 +223,11 @@ Elle comprend notamment :
 Le modèle doit être pseudonymisé ou représenté par :
 
 ```text
-local
+local     (schema_version 0.1.0)
+undeclared (schema_version 0.3.0)
 ```
+
+quand l’appelant n’a déclaré aucun modèle. Chaque littéral n’est valide que dans sa propre version (`API-MODEL-IDENTITE-01`).
 
 Les identifiants bruts du fournisseur ou du modèle ne sont pas transportés.
 
@@ -509,7 +513,10 @@ Le dépôt contient également des schémas versionnés, notamment :
 ```text
 schema/contract-v0.1.schema.json
 schema/contract-v0.2.schema.json
+schema/contract-v0.3.schema.json
 ```
+
+`contract-v0.2` est publié mais n’a jamais été produit par l’API. `contract-v0.3` est une copie octet pour octet du schéma que l’API émet à partir du déploiement de la PR Backend #115. Tailles, commits et SHA-256 de chaque fichier : [SCHEMA_REFERENCES.md](./SCHEMA_REFERENCES.md).
 
 Un consommateur doit valider le contrat avec la version exacte déclarée par `identity.schema_version`.
 
@@ -689,6 +696,8 @@ python -m rgc_consumer_demo.cli --offline
 
 Elle utilise deux contrats v0.1 signés de `../examples/`, le schéma `../schema/contract-v0.1.schema.json` et la fixture JWKS publique locale.
 
+La même exécution traite aussi les six contrats de démonstration RGC v0.3.0 de `../examples/v0.3-demo/` avec `../schema/contract-v0.3.schema.json`. Ils ont été générés par le code de l’API de la PR Backend #115 et sont signés avec une **clé de démonstration jetable** (`kid = neomundi-rgc-demo-key`, partie publique dans `rgc_consumer_demo/fixtures/demo_jwks_v0.3.json`), pas avec la clé de production. Chaque lot n’est vérifié qu’avec sa propre clé.
+
 Résultat historique attendu :
 
 ```text
@@ -791,6 +800,17 @@ Invariant central :
 
 RGC v0.2 est introduit comme une nouvelle version plutôt que comme une réécriture silencieuse de la v0.1. Cela préserve la reproductibilité historique, la falsifiabilité, l’intégrité cryptographique et l’évolution explicite du protocole.
 
+## RGC v0.3
+
+RGC v0.3.0 est émise par l’API à partir du déploiement de la PR Backend #115 (`API-MODEL-IDENTITE-01`). Son seul changement par rapport au contrat que l’API émettait en 0.1.0 :
+
+* `identity.model` vaut `"undeclared"` au lieu de `"local"` quand l’appelant n’a déclaré aucun modèle (motif `^(undeclared|model-[0-9a-f]{12})$`) ;
+* `identity.schema_version` et `governance.advisory.interpretation_policy.policy_version` valent `"0.3.0"`.
+
+Aucune clé ajoutée ni retirée, aucune valeur mesurée modifiée. Les contrats déjà signés en 0.1.0 restent valides et inchangés : ils gardent `"local"` et se valident avec le schéma 0.1.0 qu’ils déclarent.
+
+La 0.2.0 est sautée volontairement : ce dépôt publie déjà un `schema/contract-v0.2.schema.json` différent sous le `$id` 0.2.0, que l’API n’a jamais produit.
+
 ---
 
 # 20. Ce que ce contrat ne fait pas
@@ -874,7 +894,8 @@ Le contrat d’interopérabilité comprend actuellement :
 
 ```text
 RGC v0.1 — contrat pilote historique signé
-RGC v0.2 — sémantique d’interopérabilité versionnée et corrigée
+RGC v0.2 — sémantique d’interopérabilité versionnée et corrigée (publiée, non produite par l’API)
+RGC v0.3 — émise par l’API à partir du déploiement de la PR Backend #115
 ```
 
 Le format peut continuer à évoluer. Toute modification destinée à une consommation automatisée doit rester explicitement versionnée. Les artefacts historiques signés doivent rester immuables.
