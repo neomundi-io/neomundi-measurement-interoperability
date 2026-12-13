@@ -1,0 +1,90 @@
+{
+  "identity": {
+    "schema_version": "0.3.0",
+    "request_id": "req-02-variable-and-uncertain",
+    "trace_id": "00-3d2a2b772b45f1694fe17eb77a86927c-9bcf84798470c5a3-01",
+    "timestamp": "2026-08-08T10:00:00Z",
+    "system_id": "controltower-api",
+    "model": "model-a2a69af70d1b",
+    "mode": "OBS"
+  },
+  "provenance": {
+    "measurement_version": "3.0.0",
+    "normalizer_version": "1.0.0",
+    "checks_emitted": 5,
+    "source_batch_id": null,
+    "canonicalization_method": "sorted-json-utf8"
+  },
+  "observation": {
+    "runtime_scope": "single_request",
+    "observation_window": null,
+    "measurement_status": "complete",
+    "measurement_coverage": 1.0,
+    "observed_signals": {
+      "stability_score": 0.5,
+      "coherence_score": 0.6,
+      "factual_hallucination_score": 0.2,
+      "semantic_instability_score": 0.6,
+      "semantic_risk": 0.3,
+      "signal_status": {
+        "stability_score": "measured",
+        "coherence_score": "measured",
+        "factual_hallucination_score": "measured",
+        "semantic_instability_score": "measured",
+        "semantic_risk": "measured"
+      },
+      "observation_class": "within_bounds",
+      "observation_class_scope": "measured_domain",
+      "confidence": 0.4
+    },
+    "epistemic_principle": "Absence of evidence is only meaningful over the measured domain.",
+    "temporal_boundary": {
+      "record_scope": "single_record",
+      "establishes": [],
+      "does_not_establish": [
+        "frequency",
+        "persistence",
+        "recurrence",
+        "drift"
+      ],
+      "inference_requires": "Any property listed in `does_not_establish` requires a series of records correlated over time; it can never be inferred from this record alone."
+    },
+    "limitations": [
+      "Measurement reflects a single runtime observation window; it is not a certification of third-party content.",
+      "A single_request record establishes no frequency, persistence, recurrence or drift — those properties require a series of records (see observation.temporal_boundary).",
+      "The governance signal is advisory only — it does not grant, refuse, suspend, or modify any execution permission.",
+      "Provider/model identity is pseudonymized in this contract and cannot be reversed to the original value."
+    ],
+    "measurement_boundary": "This contract measures a single observed runtime signal. It does not evaluate ground truth, does not certify third-party data, and carries no execution authority. Every statement it makes is bounded by the measured domain declared in observed_signals.signal_status: absence of evidence is only meaningful over that domain, and this record establishes no temporal property on its own."
+  },
+  "governance": {
+    "governance_boundary": {
+      "authorization_status": "not_applicable",
+      "execution_permission_changed": false
+    },
+    "advisory": {
+      "review_recommendation": "required",
+      "review_trigger": [
+        "semantic_variability",
+        "uncertainty"
+      ],
+      "recommended_review_type": [
+        "human_validation"
+      ],
+      "interpretation_policy": {
+        "policy_id": "rgc-piste-b-advisory",
+        "policy_version": "0.3.0"
+      }
+    }
+  },
+  "integrity": {
+    "payload_hash": "38e20124bac5d439849eee66ccb2e1d2237181d6158be5c703035a6cb5c1eb36",
+    "hash_algorithm": "sha256",
+    "canonicalization": "sorted-json-utf8",
+    "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6Im5lb211bmRpLXJnYy1kZW1vLWtleSIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkX2hhc2giOiIzOGUyMDEyNGJhYzVkNDM5ODQ5ZWVlNjZjY2IyZTFkMjIzNzE4MWQ2MTU4YmU1YzcwMzAzNWE2Y2I1YzFlYjM2IiwiaGFzaF9hbGdvcml0aG0iOiJzaGEyNTYiLCJzY2hlbWFfdmVyc2lvbiI6IjAuMy4wIiwicmVxdWVzdF9pZCI6InJlcS0wMi12YXJpYWJsZS1hbmQtdW5jZXJ0YWluIiwidGltZXN0YW1wIjoiMjAyNi0wOC0wOFQxMDowMDowMFoifQ.hTiFjsfGHT3J4A6ANAAgJkGesl_t6Zt3EMz9AU12pqq9i0i3k1bxX7XUpW1AFlSrC88goIfH3_6KnD6cAZbzCA",
+    "signer_identity": "neomundi-controltower-rgc",
+    "key_id": "neomundi-rgc-demo-key",
+    "confidentiality_class": "controlled",
+    "retention_reference": "governance_logs:req-02-variable-and-uncertain"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "identity": {
+    "schema_version": "0.3.0",
+    "request_id": "req-06-nothing-measured",
+    "trace_id": "00-f571acd8d97cddb022e4683cc0d63adc-967f14823a391497-01",
+    "timestamp": "2026-08-08T10:00:00Z",
+    "system_id": "controltower-api",
+    "model": "model-a2a69af70d1b",
+    "mode": "OBS"
+  },
+  "provenance": {
+    "measurement_version": "3.0.0",
+    "normalizer_version": "1.0.0",
+    "checks_emitted": 0,
+    "source_batch_id": null,
+    "canonicalization_method": "sorted-json-utf8"
+  },
+  "observation": {
+    "runtime_scope": "single_request",
+    "observation_window": null,
+    "measurement_status": "partial",
+    "measurement_coverage": 0.0,
+    "observed_signals": {
+      "stability_score": null,
+      "coherence_score": null,
+      "factual_hallucination_score": null,
+      "semantic_instability_score": null,
+      "semantic_risk": null,
+      "signal_status": {
+        "stability_score": "not_measured",
+        "coherence_score": "not_measured",
+        "factual_hallucination_score": "not_measured",
+        "semantic_instability_score": "not_measured",
+        "semantic_risk": "not_measured"
+      },
+      "observation_class": "not_determinable",
+      "observation_class_scope": "measured_domain",
+      "confidence": null
+    },
+    "epistemic_principle": "Absence of evidence is only meaningful over the measured domain.",
+    "temporal_boundary": {
+      "record_scope": "single_record",
+      "establishes": [],
+      "does_not_establish": [
+        "frequency",
+        "persistence",
+        "recurrence",
+        "drift"
+      ],
+      "inference_requires": "Any property listed in `does_not_establish` requires a series of records correlated over time; it can never be inferred from this record alone."
+    },
+    "limitations": [
+      "Measurement reflects a single runtime observation window; it is not a certification of third-party content.",
+      "A single_request record establishes no frequency, persistence, recurrence or drift — those properties require a series of records (see observation.temporal_boundary).",
+      "The governance signal is advisory only — it does not grant, refuse, suspend, or modify any execution permission.",
+      "Provider/model identity is pseudonymized in this contract and cannot be reversed to the original value.",
+      "Partial measurement coverage — the following signals were not measured for this request and carry no value: stability_score (not_measured), coherence_score (not_measured), factual_hallucination_score (not_measured), semantic_instability_score (not_measured), semantic_risk (not_measured). Treat this contract as incomplete evidence: no conclusion may be drawn about them from this record.",
+      "No signal was measured for this request, so no observation class can be determined; this contract records the absence of measurement, not an absence of risk."
+    ],
+    "measurement_boundary": "This contract measures a single observed runtime signal. It does not evaluate ground truth, does not certify third-party data, and carries no execution authority. Every statement it makes is bounded by the measured domain declared in observed_signals.signal_status: absence of evidence is only meaningful over that domain, and this record establishes no temporal property on its own."
+  },
+  "governance": {
+    "governance_boundary": {
+      "authorization_status": "not_applicable",
+      "execution_permission_changed": false
+    },
+    "advisory": {
+      "review_recommendation": "required",
+      "review_trigger": [
+        "incomplete_observation",
+        "coverage_limitation"
+      ],
+      "recommended_review_type": [
+        "complete_measurement",
+        "human_review"
+      ],
+      "interpretation_policy": {
+        "policy_id": "rgc-piste-b-advisory",
+        "policy_version": "0.3.0"
+      }
+    }
+  },
+  "integrity": {
+    "payload_hash": "c6c198b3e6be1d6e9f8b078fe33c157ba2d04fd2b3cecbd3a72da467fc7d58d4",
+    "hash_algorithm": "sha256",
+    "canonicalization": "sorted-json-utf8",
+    "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6Im5lb211bmRpLXJnYy1kZW1vLWtleSIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkX2hhc2giOiJjNmMxOThiM2U2YmUxZDZlOWY4YjA3OGZlMzNjMTU3YmEyZDA0ZmQyYjNjZWNiZDNhNzJkYTQ2N2ZjN2Q1OGQ0IiwiaGFzaF9hbGdvcml0aG0iOiJzaGEyNTYiLCJzY2hlbWFfdmVyc2lvbiI6IjAuMy4wIiwicmVxdWVzdF9pZCI6InJlcS0wNi1ub3RoaW5nLW1lYXN1cmVkIiwidGltZXN0YW1wIjoiMjAyNi0wOC0wOFQxMDowMDowMFoifQ.N4F3hNAeKeWM7Aw8BjiBWYWVsjPoDVlFHh2uE5z4mNBUOezjHS-YOLj8xTzKk7ys16tJZ5pHwR1tzSr5_c_ECQ",
+    "signer_identity": "neomundi-controltower-rgc",
+    "key_id": "neomundi-rgc-demo-key",
+    "confidentiality_class": "controlled",
+    "retention_reference": "governance_logs:req-06-nothing-measured"
+  }
+}

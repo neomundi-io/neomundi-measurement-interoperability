@@ -1,0 +1,12 @@
+{
+  "keys": [
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "g3rj1HCYn69QKv5BDSUwZQSG-o9zp_6LP-PMGQ_LE8U",
+      "kid": "neomundi-rgc-demo-key",
+      "use": "sig",
+      "alg": "EdDSA"
+    }
+  ]
+}

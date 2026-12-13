@@ -1,4 +1,4 @@
-"""NeoMundi Measurement Interoperability Contract v0.1 — consumer reference implementation.
+"""NeoMundi Measurement Interoperability Contract (RGC 0.1.0 and 0.3.0) — consumer reference implementation.
 
 Deliberately independent of NeoMundi's producer/backend code — this package
 only talks to NeoMundi's PUBLIC endpoints (GET /v1/rgc/schema, GET
