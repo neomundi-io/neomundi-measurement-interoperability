@@ -81,7 +81,7 @@
     "payload_hash": "38e20124bac5d439849eee66ccb2e1d2237181d6158be5c703035a6cb5c1eb36",
     "hash_algorithm": "sha256",
     "canonicalization": "sorted-json-utf8",
-    "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6Im5lb211bmRpLXJnYy1kZW1vLWtleSIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkX2hhc2giOiIzOGUyMDEyNGJhYzVkNDM5ODQ5ZWVlNjZjY2IyZTFkMjIzNzE4MWQ2MTU4YmU1YzcwMzAzNWE2Y2I1YzFlYjM2IiwiaGFzaF9hbGdvcml0aG0iOiJzaGEyNTYiLCJzY2hlbWFfdmVyc2lvbiI6IjAuMy4wIiwicmVxdWVzdF9pZCI6InJlcS0wMi12YXJpYWJsZS1hbmQtdW5jZXJ0YWluIiwidGltZXN0YW1wIjoiMjAyNi0wOC0wOFQxMDowMDowMFoifQ.hTiFjsfGHT3J4A6ANAAgJkGesl_t6Zt3EMz9AU12pqq9i0i3k1bxX7XUpW1AFlSrC88goIfH3_6KnD6cAZbzCA",
+    "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6Im5lb211bmRpLXJnYy1kZW1vLWtleSIsInR5cCI6IkpXVCJ9.eyJwYXlsb2FkX2hhc2giOiIzOGUyMDEyNGJhYzVkNDM5ODQ5ZWVlNjZjY2IyZTFkMjIzNzE4MWQ2MTU4YmU1YzcwMzAzNWE2Y2I1YzFlYjM2IiwiaGFzaF9hbGdvcml0aG0iOiJzaGEyNTYiLCJzY2hlbWFfdmVyc2lvbiI6IjAuMy4wIiwicmVxdWVzdF9pZCI6InJlcS0wMi12YXJpYWJsZS1hbmQtdW5jZXJ0YWluIiwidGltZXN0YW1wIjoiMjAyNi0wOC0wOFQxMDowMDowMFoifQ.R6G1UXtKR4mHbbFnKNt_MepMHCYBqaM_ipckbTBsr0fD1hmAScOGlijEONeNUP14QdgnbkUHkW0WA4WBc4y8Bw",
     "signer_identity": "neomundi-controltower-rgc",
     "key_id": "neomundi-rgc-demo-key",
     "confidentiality_class": "controlled",

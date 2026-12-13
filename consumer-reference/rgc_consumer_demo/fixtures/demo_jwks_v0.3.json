@@ -3,7 +3,7 @@
     {
       "kty": "OKP",
       "crv": "Ed25519",
-      "x": "g3rj1HCYn69QKv5BDSUwZQSG-o9zp_6LP-PMGQ_LE8U",
+      "x": "loBGs1QC_eGcmLC3pImh_JTCgvW20wDf1Ajh_TXN_i0",
       "kid": "neomundi-rgc-demo-key",
       "use": "sig",
       "alg": "EdDSA"
