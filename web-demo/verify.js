@@ -20,6 +20,13 @@
  * as floats, as opposed to `checks_emitted`, which is typed `"integer"`.
  */
 
+// identity.schema_version -> literal written when the caller declared no model.
+// 0.2.0 is absent on purpose: the API never produced it (SCHEMA_REFERENCES.md).
+const UNDECLARED_MODEL_LITERAL = Object.freeze({
+  '0.1.0': 'local',
+  '0.3.0': 'undeclared',
+});
+
 const FLOAT_FIELDS = new Set([
   "stability_score",
   "coherence_score",
@@ -193,8 +200,9 @@ async function checkSignature(contract, jwks) {
   };
 }
 
-/** Step 3: "core structural checks" — a small, named subset of
- * schema/contract-v0.1.schema.json, executed live in JS. This is NOT a full
+/** Step 3: "core structural checks" — a small, named subset of the schema of
+ * the declared version (schema/contract-v0.1 or contract-v0.3.schema.json),
+ * executed live in JS. This is NOT a full
  * JSON Schema Draft 2020-12 validator (no $ref/allOf resolution, no
  * exhaustive enum/format checking) — that full validation is what
  * consumer-reference/rgc_consumer_demo/validate.py performs with the
@@ -207,18 +215,33 @@ function structuralChecks(contract) {
   add('Top-level sections present (identity, provenance, observation, governance, integrity)',
     topKeys.every((k) => Object.prototype.hasOwnProperty.call(contract, k)));
 
+  // Version-paired, exactly like consumer-reference/rgc_consumer_demo/sovereignty.py
+  // (API-MODEL-IDENTITE-01): the literal written for an undeclared model is
+  // "local" under 0.1.0 and "undeclared" under 0.3.0, each valid only under
+  // its own version. A pseudonym model-<12 hex> is valid under both.
   const model = contract.identity && contract.identity.model;
-  add('identity.model is pseudonymized or "local" (pattern ^(local|model-[0-9a-f]{12})$)',
-    typeof model === 'string' && /^(local|model-[0-9a-f]{12})$/.test(model));
+  const declaredVersion = contract.identity && contract.identity.schema_version;
+  const undeclaredLiteral = UNDECLARED_MODEL_LITERAL[declaredVersion];
+  add('identity.model is pseudonymized, or the undeclared-model literal of the declared version ("local" in 0.1.0, "undeclared" in 0.3.0)',
+    typeof model === 'string' &&
+    (/^model-[0-9a-f]{12}$/.test(model) ||
+      (undeclaredLiteral !== undefined && model === undeclaredLiteral)));
 
   const coverage = contract.observation && contract.observation.measurement_coverage;
   add('observation.measurement_coverage is within [0.0, 1.0]',
     typeof coverage === 'number' && coverage >= 0 && coverage <= 1);
 
+  // A signal is a number in [0.0, 1.0]; it may be null only when
+  // signal_status declares it not measured (the schema forbids a value for an
+  // unmeasured signal). `confidence` sits outside signal_status and may be null.
   const signals = (contract.observation && contract.observation.observed_signals) || {};
-  const signalFields = ['stability_score', 'coherence_score', 'factual_hallucination_score', 'semantic_instability_score', 'semantic_risk', 'confidence'];
-  add('observed_signals: required fields present, each within [0.0, 1.0]',
-    signalFields.every((f) => typeof signals[f] === 'number' && signals[f] >= 0 && signals[f] <= 1));
+  const signalStatus = signals.signal_status || {};
+  const inUnitRange = (v) => typeof v === 'number' && v >= 0 && v <= 1;
+  const signalFields = ['stability_score', 'coherence_score', 'factual_hallucination_score', 'semantic_instability_score', 'semantic_risk'];
+  add('observed_signals: each field within [0.0, 1.0], or null only where signal_status says it was not measured',
+    signalFields.every((f) => inUnitRange(signals[f]) ||
+      (signals[f] === null && f in signalStatus && signalStatus[f] !== 'measured')) &&
+    (inUnitRange(signals.confidence) || signals.confidence === null));
 
   const execChanged = contract.governance &&
     contract.governance.governance_boundary &&
