@@ -671,7 +671,12 @@ RGC v0.2 is introduced as a new version rather than as a retrospective rewrite o
 
 ### RGC v0.3
 
-Emitted by the API from deployment of Backend PR #115 (`API-MODEL-IDENTITE-01`).
+The version the API's schema endpoint **serves** since the deployment of Backend
+PR #115 (`API-MODEL-IDENTITE-01`) — measured on 2026-12-30, see
+[SCHEMA_REFERENCES.md §1.2](../SCHEMA_REFERENCES.md). ⚠ **That is a statement
+about the served schema, not about an emitted contract**: no `0.3.0` contract has
+been read back and verified here, and a service's published schema is not proof
+of the bytes it writes.
 Identical to the contract the API emitted under 0.1.0, except that an
 undeclared model is written `"undeclared"` instead of `"local"`, and the
 version constants say `0.3.0`. Contracts already signed under 0.1.0 stay valid

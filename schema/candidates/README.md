@@ -159,9 +159,11 @@ a check that passes because it did not run is worse than no check.
 - **nothing about consumers outside this repository.** The compatibility matrix
   covers the six examples committed here. A real consumer's strictness is not
   knowable from a schema;
-- **nothing about the API.** It emits `0.3.0`; no code was changed, no route was
-  touched, no contract was emitted — emitting one needs a Tier 03 key and bills
-  an observation;
+- **nothing about the API.** 🔴 What was measured is the **schema its endpoint
+  serves** — `0.3.0` — and that is not the same statement as *what it
+  emits*: a service's published schema is not proof of the bytes it writes. No
+  contract was emitted here under any version, no code was changed and no route
+  was touched — emitting one needs a Tier 03 key and bills an observation;
 - **nothing about isolation between two accounts.** `reference_scope` can
   *express* that scope; the schema does not demonstrate it, and the measurement
   that exists was made on a single account;
