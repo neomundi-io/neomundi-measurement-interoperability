@@ -5,6 +5,13 @@ and against this repository on that date. **§1.1 and the v0.3 row of §2.1 were
 added on 2026-12-14** for RGC v0.3.0; nothing else in this document was re-measured
 on that date.
 
+> 🔴 **Re-measured on 2026-12-30: the production API now serves `0.3.0`, not
+> `0.1.0`.** `§1.1` already said this would happen on deployment of Backend
+> PR #115; `§1` still described `0.1.0` as what the API emits, and that
+> sentence had become false. **`§1` and `§2.2` carry the correction and its
+> method; everything else in this document is of its own date and was not
+> re-measured.** See `§1.2`.
+
 This document exists because **three different byte sequences describe RGC
 v0.1.0, they all declare the same `$id`, and two of them are the same document
 while the third is not.** A consumer that validates against one of them and
@@ -15,12 +22,17 @@ situation.
 
 ## 1. What NeoMundi actually produces today
 
+> ⚠ **The first row of this table was true on 2026-11-02 and is NOT true
+> today.** It is kept, struck through, because 18 449 signed contracts declare
+> `0.1.0` and their semantics is the one described here. The current state is
+> `§1.2`.
+
 | | |
 |---|---|
-| Contract version emitted by the production API | **`0.1.0`** — `RGC_SCHEMA_VERSION = "0.1.0"` in the service |
+| Contract version emitted by the production API | ~~**`0.1.0`** — `RGC_SCHEMA_VERSION = "0.1.0"` in the service~~ — **superseded on 2026-12-30, see `§1.2`** |
 | Declared in every contract at | `identity.schema_version` |
 | Contracts on record | **18 449**, **100 % at `0.1.0`**, **100 % signed by `kid = neomundi-rgc-2026-01`** |
-| Measurement version currently served | **`3.3.1`** (`audit.measurement_version`) |
+| Measurement version currently served | ~~**`3.3.1`** (`audit.measurement_version`)~~ — **`3.8.0` on 2026-12-30, read from the public `/v1/health`; see `§1.3`** |
 | Normalizer version | **`1.0.0`** |
 
 > **`v0.2` is published in this repository but is NOT produced by the API.**
@@ -31,8 +43,13 @@ situation.
 
 ### 1.1 RGC v0.3.0 — the next version emitted by the API
 
-> **`0.3.0` is emitted by the API from deployment of Backend PR #115.** Until
-> that deployment, the production API keeps emitting `0.1.0` as stated above.
+> **`0.3.0` is emitted by the API from deployment of Backend PR #115.**
+> 🟢 **That deployment has happened**: on 2026-12-30 the schema endpoint serves
+> the `0.3.0` document — measured in `§1.2`. The sentence that stood here, "the
+> production API keeps emitting `0.1.0`", is therefore superseded.
+> ⚠ What is measured is the **schema the service serves**. Emitting a contract
+> needs a Tier 03 key and bills an observation; none was issued, so the bytes of
+> an emitted `0.3.0` contract are **not** verified here.
 > Registry reference: `API-MODEL-IDENTITE-01`.
 
 | | |
@@ -55,6 +72,59 @@ in exactly six values: the `schema_version` const, the `identity.model`
 `pattern` and `description`, and the top-level `description`, `$id` and
 `version`. Like S1/S2 it
 carries `additionalProperties: false` and the `allOf` cross-field constraints.
+
+### 1.2 Re-measured on 2026-12-30 — the API serves `0.3.0`
+
+**Measured, not inferred.** Two independent `GET` requests to
+`https://api.neomundi.io/v1/rgc/schema`, minutes apart, returned
+**byte-identical** responses:
+
+| | |
+|---|---|
+| HTTP | `200` |
+| Bytes | **42 993** |
+| SHA-256 of the exact bytes | `5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57` |
+| `$id` | `https://schemas.neomundi.io/rgc/0.3.0/contract.schema.json` |
+| `version` | `0.3.0` |
+| `$defs.RgcIdentity.properties.schema_version.const` | `0.3.0` |
+| `additionalProperties` | **`false`** |
+| `allOf` cross-field constraints | **present** |
+
+🟢 **And the v0.1.0 defect of `§2.3` does NOT reproduce for v0.3.0.** Compared
+by the canonical re-serialisation of `§2.2` (`sort_keys=True`,
+`separators=(",",":")`):
+
+| document | canonical SHA-256 | |
+|---|---|---|
+| **served** by `GET /v1/rgc/schema` | `970cbbe2920dbb4628f233e4cfeea8aa3c6865278b6ce31e6006b655b2a25117` | ⟵ |
+| **published** here, [`schema/contract-v0.3.schema.json`](schema/contract-v0.3.schema.json) | `970cbbe2920dbb4628f233e4cfeea8aa3c6865278b6ce31e6006b655b2a25117` | ⟵ **identical** |
+
+That value is exactly the one `§2.1` recorded on 2026-12-14 for the published
+file. **The served document and the published document are the same JSON
+Schema.** For v0.3.0 a consumer may validate against either and get identical
+accept/reject behaviour — which is **not** true of v0.1.0, where `S3` is more
+permissive than what the service serves.
+
+The published file's Git blob is `5e975aabcb47…` (reproduced on 2026-12-30 with
+`git hash-object`), as `§2.1` records.
+
+### 1.3 What this re-measurement does NOT establish
+
+- 🔴 **Nothing about `measurement_version` beyond what `/v1/health` publishes.**
+  On 2026-12-30 that public route returns `measurement_version` **`3.8.0`**,
+  `normalizer_version` **`1.0.0`**, service `version` **`3.1.1`**. The `3.3.1`
+  of `§1` was the value of 2026-11-02 and is superseded.
+- 🔴 **Nothing about the contract bytes the API now emits.** Only the **schema**
+  endpoint was read. Emitting a contract requires a Tier 03 key and bills an
+  observation; none was issued, and the schema a service serves is not proof of
+  what it writes.
+- 🔴 **Nothing about the 18 449 contracts on record.** They declare `0.1.0`,
+  keep `"local"` for an undeclared model, and validate against the `0.1.0`
+  schema they declare. Historical signed artifacts remain immutable.
+- ⚠ **Nothing about `S1`/`S2` for v0.1.0 today.** `GET /v1/rgc/schema` now
+  serves the `0.3.0` document, so the `0.1.0` served variant of `§2` is **no
+  longer retrievable from that route**. The digests of `§2` stand as the
+  measurement of 2026-11-02; they are not re-verifiable there now.
 
 ---
 

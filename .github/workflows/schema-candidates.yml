@@ -1,0 +1,37 @@
+# Keeps the RGC v0.4.0 CANDIDATE honest.
+#
+# Two things rot silently without this: a hand-edit of the generated candidate,
+# and a compatibility claim that stopped holding. Neither is visible by reading
+# the files.
+#
+# It changes nothing the API serves. The candidate is a proposal.
+name: schema candidates
+
+on:
+  push:
+    paths:
+      - 'schema/**'
+      - '.github/workflows/schema-candidates.yml'
+  pull_request:
+    paths:
+      - 'schema/**'
+      - '.github/workflows/schema-candidates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    name: v0.4.0 candidate is generated, and its compatibility holds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip && python -m pip install 'jsonschema>=4.17'
+      - name: the candidate is exactly v0.3.0 plus the declared deltas
+        run: python schema/candidates/build_v0.4.0_candidate.py --check
+      - name: compatibility, negotiation, signature coverage and the unsigned proof
+        run: python schema/candidates/check_v0.4.0_compatibility.py

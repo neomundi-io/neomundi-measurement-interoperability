@@ -79,7 +79,7 @@ partner infrastructures**.
 |---|---|
 | **RGC v0.1** | Historical signed pilot contract retained unchanged for reproducibility and compatibility |
 | **RGC v0.2** | Corrected versioned semantics for partial measurement, coverage, per-signal status and measured-domain interpretation — **published here, never produced by the API** ([Schema references](./SCHEMA_REFERENCES.md)) |
-| **RGC v0.3** | Emitted by the API from deployment of Backend PR #115. Same contract as the API's v0.1, except that an undeclared model is written `"undeclared"` instead of `"local"` (`API-MODEL-IDENTITE-01`). 0.2.0 is skipped on purpose |
+| **RGC v0.3** | **Served by the API** — the schema endpoint returns the v0.3.0 document, measured 2026-12-30 ([Schema references §1.2](./SCHEMA_REFERENCES.md)). Same contract as the API's v0.1, except that an undeclared model is written `"undeclared"` instead of `"local"` (`API-MODEL-IDENTITE-01`). 0.2.0 is skipped on purpose |
 
 Historical signed artifacts remain immutable. Automated consumers must always
 use the semantics of the schema version declared by the contract.
